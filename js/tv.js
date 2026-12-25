@@ -1,0 +1,99 @@
+const startTime = new Date("2026-12-24T00:00:00")
+const endTime = new Date("2026-12-31T23:59:59")
+const totalDuration = endTime - startTime;
+
+const timerDisplay = document.getElementById("timer")
+const progressPercentage = document.getElementById("progress-percentage")
+const progressFill = document.querySelector(".progress-bar > div")
+const timeSpanDisplay = document.getElementById("time-span")
+
+
+
+function formatDuration(milliseconds) {
+  let totalSeconds = Math.floor(milliseconds / 1000);
+  let hours = Math.floor(totalSeconds / 3600);
+  let minutes = Math.floor((totalSeconds % 3600) / 60);
+  let seconds = totalSeconds % 60;
+
+  return [hours, minutes, seconds]
+    .map(value => value.toString().padStart(2, "0"))
+    .join(":");
+}
+
+
+function formatPercentage(elapsed) {
+    let percentage = (elapsed / totalDuration) * 100
+    return Math.floor(Math.min(100, Math.max(0, percentage)))
+}
+
+
+const timerInterval = setInterval(() => {
+    let elapsed = Date.now() - startTime;
+    let remaining = endTime - Date.now();
+
+
+    if (remaining <= 0) {
+        remaining = 0;
+        clearInterval(timerInterval);
+    }
+
+
+    timerDisplay.textContent = formatDuration(remaining);
+
+    progressPercentage.textContent = formatPercentage(elapsed) + "%";
+    progressFill.style.width = formatPercentage(elapsed) + "%";
+
+}, 1000);
+
+
+async function initializeTaskCards() {
+    const taskGrid = document.querySelector(".task-grid");
+    const template = document.querySelector("#task-card-template");
+
+    try {
+        const response = await fetch("../data/tasks.json");
+        if (!response.ok) {
+            throw new Error(`Could not load tasks: ${response.status}`);
+        }
+
+        const tasks = await response.json();
+
+        tasks.forEach(task => {
+            const card = template.content.firstElementChild.cloneNode(true);
+            const current = Number(task.current) || 0;
+            const goal = Number(task.goal) || 0;
+            const percentage = goal > 0
+                ? Math.min(100, (current / goal) * 100)
+                : 0;
+            const completed = goal > 0 && current >= goal;
+
+            card.querySelector(".task-card__number").textContent = String(task.id).padStart(2, "0");
+            card.querySelector(".task-card__title").textContent = task.name;
+            card.querySelector(".task-card__current").textContent = current;
+            card.querySelector(".task-card__goal").textContent = goal;
+            card.querySelector(".task-card__status").textContent = completed
+                ? "✓ ERLEDIGT"
+                : current > 0
+                    ? "LAUFEND"
+                    : "NICHT BEGONNEN";
+            card.querySelector(".task-card__unit").textContent = task.unit;
+
+            if (completed) {
+                card.classList.add("task-card--completed");
+            } else if (current <= 0) {
+                card.classList.add("task-card--not-started");
+            }
+
+            card.querySelector(".task-card__progress-bar > div")
+                .style.width = `${percentage}%`;
+
+            taskGrid.append(card);
+        });
+    } catch (error) {
+        console.error("Could not load task cards:", error);
+    }
+}
+
+initializeTaskCards();
+
+timeSpanDisplay.textContent = `${startTime.toLocaleDateString()}, ${startTime.toLocaleTimeString()} - ${endTime.toLocaleDateString()}, ${endTime.toLocaleTimeString()}`

@@ -14,7 +14,7 @@
     <main class="dashboard">
 
         <!-- HEADER -->
-        <header class="header">
+        <header class="tv-header">
             <div class="live-indicator">
                 <span class="live-dot"></span>
                 LIVE
@@ -38,135 +38,86 @@
                 <span id="progress-percentage">0%</span>
             </div>
 
-            <div class="progress-track">
-                <div id="progress-fill" style="width: 0%"></div>
+            <div class="progress-bar">
+                <div style="width: 0%"></div>
             </div>
 
         </section>
 
 
         <!-- AUFGABEN -->
-        <section class="missions">
+        <section class="task-grid">
 
-            <article class="mission-card completed">
-                <div class="mission-top">
-                    <span class="mission-number">01</span>
-                    <span class="status">✓ COMPLETE</span>
+
+            <!--<article class="task-card task-card--completed">
+                <div class="task-card__header">
+                    <span class="task-card__number">00</span>
+                    <span class="task-card__status">✓ ERLEDIGT</span>
                 </div>
-                <h3>1000 Liegestütze</h3>
-                <div class="mission-progress">
-                    <strong>1000</strong>
-                    <span>/ 1000</span>
+                <h3 class="task-card__title">Task</h3>
+                <div class="task-card__progress">
+                    <strong class="task-card__current">1000</strong>
+                    <span>/</span>
+                    <span class="task-card__goal">1000</span>
                 </div>
-                <div class="small-progress">
+                <div class="task-card__progress-bar">
                     <div style="width: 100%"></div>
                 </div>
             </article>
 
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">02</span>
-                    <span class="status">IN PROGRESS</span>
+
+            <article class="task-card">
+                <div class="task-card__header">
+                    <span class="task-card__number">00</span>
+                    <span class="task-card__status">LAUFEND</span>
                 </div>
-                <h3>5000 Kniebeugen</h3>
-                <div class="mission-progress">
-                    <strong>3200</strong>
-                    <span>/ 5000</span>
+                <h3 class="task-card__title">Task</h3>
+                <div class="task-card__progress">
+                    <strong class="task-card__current">3200</strong>
+                    <span>/</span>
+                    <span class="task-card__goal">5000</span>
                 </div>
-                <div class="small-progress">
-                    <div style="width: 64%"></div>
+                <div class="task-card__progress-bar">
+                    <div style="width: 33%"></div>
                 </div>
             </article>
 
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">03</span>
-                    <span class="status">IN PROGRESS</span>
-                </div>
-                <h3>100 Kilometer laufen</h3>
-                <div class="mission-progress">
-                    <strong>72</strong>
-                    <span>/ 100 km</span>
-                </div>
-                <div class="small-progress">
-                    <div style="width: 72%"></div>
-                </div>
-            </article>
 
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">04</span>
-                    <span class="status">IN PROGRESS</span>
+            <article class="task-card task-card--not-started">
+                <div class="task-card__header">
+                    <span class="task-card__number">00</span>
+                    <span class="task-card__status">NICHT BEGONNEN</span>
                 </div>
-                <h3>It Takes Two</h3>
-                <div class="mission-progress">
-                    <strong>4</strong>
-                    <span>/ 7 Kapitel</span>
+                <h3 class="task-card__title">Task</h3>
+                <div class="task-card__progress">
+                    <strong class="task-card__current">0</strong>
+                    <span>/</span>
+                    <span class="task-card__goal">1000</span>
                 </div>
-                <div class="small-progress">
-                    <div style="width: 57%"></div>
+                <div class="task-card__progress-bar">
+                    <div style="width: 0%"></div>
                 </div>
-            </article>
+            </article> -->
 
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">05</span>
-                    <span class="status">IN PROGRESS</span>
-                </div>
-                <h3>1000 Klimmzüge</h3>
-                <div class="mission-progress">
-                    <strong>450</strong>
-                    <span>/ 1000</span>
-                </div>
-                <div class="small-progress">
-                    <div style="width: 45%"></div>
-                </div>
-            </article>
+            <template id="task-card-template">
+                <article class="task-card">
+                    <div class="task-card__header">
+                        <span class="task-card__number"></span>
+                        <span class="task-card__status"></span>
+                    </div>
+                    <h3 class="task-card__title"></h3>
+                    <div class="task-card__progress">
+                        <strong class="task-card__current"></strong>
+                        <span>/</span>
+                        <span class="task-card__goal"></span>
+                        <span class="task-card__unit"></span>
+                    </div>
+                    <div class="task-card__progress-bar">
+                        <div></div>
+                    </div>
+                </article>
+            </template>
 
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">06</span>
-                    <span class="status">IN PROGRESS</span>
-                </div>
-                <h3>50 Stunden lernen</h3>
-                <div class="mission-progress">
-                    <strong>28</strong>
-                    <span>/ 50 Std.</span>
-                </div>
-                <div class="small-progress">
-                    <div style="width: 56%"></div>
-                </div>
-            </article>
-
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">07</span>
-                    <span class="status">IN PROGRESS</span>
-                </div>
-                <h3>100 Stunden Gaming</h3>
-                <div class="mission-progress">
-                    <strong>61</strong>
-                    <span>/ 100 Std.</span>
-                </div>
-                <div class="small-progress">
-                    <div style="width: 61%"></div>
-                </div>
-            </article>
-
-            <article class="mission-card">
-                <div class="mission-top">
-                    <span class="mission-number">08</span>
-                    <span class="status">IN PROGRESS</span>
-                </div>
-                <h3>20 Bücher lesen</h3>
-                <div class="mission-progress">
-                    <strong>9</strong>
-                    <span>/ 20 Bücher</span>
-                </div>
-                <div class="small-progress">
-                    <div style="width: 45%"></div>
-                </div>
-            </article>
 
         </section>
 
@@ -184,7 +135,7 @@
                 <span class="activity-separator">•</span>
                 <span>LUCA hat 5 km absolviert</span>
                 <span class="activity-separator">•</span>
-                <span>Mission 01 wurde abgeschlossen!</span>
+                <span>task 01 wurde abgeschlossen!</span>
             </div>
 
         </footer>
@@ -192,6 +143,6 @@
     </main>
 
 
-    <script type="module" src="../js/script.js"></script>
+    <script type="module" src="../js/tv.js"></script>
 </body>
 </html>
