@@ -26,13 +26,12 @@
         <section class="timer-section">
             <p class="section-label">VERBLEIBENDE ZEIT</p>
             <div id="timer">00:00:00</div>
-            <p id="time-span" class="section-label"></p>
+            <p id="time-span" class="section-label">-</p>
         </section>
 
 
         <!-- GESAMTFORTSCHRITT -->
         <section class="overall-progress">
-
             <div class="progress-header">
                 <h2>GESAMTFORTSCHRITT</h2>
                 <span id="progress-percentage">0%</span>
@@ -41,63 +40,28 @@
             <div class="progress-bar">
                 <div style="width: 0%"></div>
             </div>
-
         </section>
 
 
         <!-- AUFGABEN -->
         <section class="task-grid">
-
-
-            <!--<article class="task-card task-card--completed">
-                <div class="task-card__header">
-                    <span class="task-card__number">00</span>
-                    <span class="task-card__status">✓ ERLEDIGT</span>
-                </div>
-                <h3 class="task-card__title">Task</h3>
-                <div class="task-card__progress">
-                    <strong class="task-card__current">1000</strong>
-                    <span>/</span>
-                    <span class="task-card__goal">1000</span>
-                </div>
-                <div class="task-card__progress-bar">
-                    <div style="width: 100%"></div>
-                </div>
-            </article>
-
-
-            <article class="task-card">
-                <div class="task-card__header">
-                    <span class="task-card__number">00</span>
-                    <span class="task-card__status">LAUFEND</span>
-                </div>
-                <h3 class="task-card__title">Task</h3>
-                <div class="task-card__progress">
-                    <strong class="task-card__current">3200</strong>
-                    <span>/</span>
-                    <span class="task-card__goal">5000</span>
-                </div>
-                <div class="task-card__progress-bar">
-                    <div style="width: 33%"></div>
-                </div>
-            </article>
-
-
-            <article class="task-card task-card--not-started">
-                <div class="task-card__header">
-                    <span class="task-card__number">00</span>
-                    <span class="task-card__status">NICHT BEGONNEN</span>
-                </div>
-                <h3 class="task-card__title">Task</h3>
-                <div class="task-card__progress">
-                    <strong class="task-card__current">0</strong>
-                    <span>/</span>
-                    <span class="task-card__goal">1000</span>
-                </div>
-                <div class="task-card__progress-bar">
-                    <div style="width: 0%"></div>
-                </div>
-            </article> -->
+            <!--
+                <article class="task-card">
+                    <div class="task-card__header">
+                        <span class="task-card__number">00</span>
+                        <span class="task-card__status">LAUFEND</span>
+                    </div>
+                    <h3 class="task-card__title">Task</h3>
+                    <div class="task-card__progress">
+                        <strong class="task-card__current">3200</strong>
+                        <span>/</span>
+                        <span class="task-card__goal">5000</span>
+                    </div>
+                    <div class="task-card__progress-bar">
+                        <div style="width: 33%"></div>
+                    </div>
+                </article>
+            -->
 
             <template id="task-card-template">
                 <article class="task-card">
@@ -117,14 +81,11 @@
                     </div>
                 </article>
             </template>
-
-
         </section>
 
 
         <!-- LIVE AKTIVITÄT -->
         <footer class="activity-bar">
-
             <div class="activity-label">
                 <span class="live-dot"></span>
                 LIVE AKTIVITÄT
@@ -133,11 +94,10 @@
             <div class="activity-content">
                 <span>KLAAS hat 2 Liegestütze hinzugefügt</span>
                 <span class="activity-separator">•</span>
-                <span>LUCA hat 5 km absolviert</span>
+                <span>LUCA ist 5 km gelaufen</span>
                 <span class="activity-separator">•</span>
-                <span>task 01 wurde abgeschlossen!</span>
+                <span>TASK 02 wurde abgeschlossen!</span>
             </div>
-
         </footer>
 
     </main>
