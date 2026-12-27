@@ -37,13 +37,13 @@
     "goal": 1000,
     "unit": "Wiederholungen",
     "weight": 1,
-    "current": 7
+    "current": 67
   },
   {
     "id": 6,
-    "name": "Minecraft Durchspielen",
+    "name": "Jeder Minecraft Hardcore durchspielen",
     "goal": 5,
-    "unit": "Durchgespielt",
+    "unit": "Spieler",
     "weight": 100,
     "current": 2
   },  

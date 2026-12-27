@@ -6,10 +6,22 @@ const timerDisplay = document.getElementById("timer")
 const progressPercentage = document.getElementById("progress-percentage")
 const progressFill = document.querySelector(".progress-bar > div")
 const timeSpanDisplay = document.getElementById("time-span")
+const progressCurrent = document.getElementById("progress-current")
+const progressGoal = document.getElementById("progress-goal")
+const dashboard = document.querySelector(".tv-dashboard")
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
 
+function updateDashboardScale() {
+    const scale = Math.min(
+        window.innerWidth / 1920,
+        window.innerHeight / 1080,
+        1
+    );
+
+    dashboard.style.setProperty("--dashboard-scale", scale);
+}
 
 
 function updateProgressBar() {
@@ -17,6 +29,9 @@ function updateProgressBar() {
 
     progressFill.style.width = percentage + "%";
     progressPercentage.textContent = percentage + "%";
+
+    progressCurrent.textContent = totalWeightedCurrent;
+    progressGoal.textContent = totalWeightedGoal;
 }
 
 
@@ -55,9 +70,9 @@ async function initializeTaskCards() {
     const template = document.querySelector("#task-card-template");
 
     try {
-        const response = await fetch("../data/tasks.json");
+        const response = await fetch("../data/tasks.json", {cache: "no-store"});
         if (!response.ok) {
-            throw new Error(`Could not load tasks: ${response.status}`);
+            throw new Error("Could not load tasks:", response.status);
         }
 
         const tasks = await response.json();
@@ -106,3 +121,6 @@ async function initializeTaskCards() {
 initializeTaskCards();
 
 timeSpanDisplay.textContent = `${startTime.toLocaleDateString()}, ${startTime.toLocaleTimeString()} - ${endTime.toLocaleDateString()}, ${endTime.toLocaleTimeString()}`
+
+updateDashboardScale();
+window.addEventListener("resize", updateDashboardScale);
