@@ -2,8 +2,9 @@
   {
     "id": 1,
     "name": "League Runden gewinnen",
-    "goal": 30,
+    "goal": 10,
     "unit": "Runden",
+    "weight": 30,
     "current": 5
   },
   {
@@ -11,48 +12,55 @@
     "name": "It Takes Two durchspielen",
     "goal": 7,
     "unit": "Kapitel",
-    "current": 0
+    "weight": 90,
+    "current": 7
   },
   {
     "id": 3,
     "name": "Laufen",
     "goal": 100,
     "unit": "km",
-    "current": 100
+    "weight": 5,
+    "current": 5
   },  
   {
-    "id": 1,
-    "name": "League Runden gewinnen",
+    "id": 4,
+    "name": "Valorant Runden gewinnen",
     "goal": 30,
     "unit": "Runden",
-    "current": 5
-  },
-  {
-    "id": 2,
-    "name": "It Takes Two durchspielen",
-    "goal": 7,
-    "unit": "Kapitel",
+    "weight": 30,
     "current": 0
   },
   {
-    "id": 3,
-    "name": "Laufen",
-    "goal": 100,
-    "unit": "km",
-    "current": 100
+    "id": 5,
+    "name": "Liegestütz",
+    "goal": 1000,
+    "unit": "Wiederholungen",
+    "weight": 1,
+    "current": 7
+  },
+  {
+    "id": 6,
+    "name": "Minecraft Durchspielen",
+    "goal": 5,
+    "unit": "Durchgespielt",
+    "weight": 100,
+    "current": 2
   },  
   {
-    "id": 1,
-    "name": "League Runden gewinnen",
+    "id": 7,
+    "name": "DBD Runden gewinnen",
     "goal": 30,
     "unit": "Runden",
+    "weight": 15,
     "current": 5
   },
   {
-    "id": 2,
-    "name": "It Takes Two durchspielen",
-    "goal": 7,
-    "unit": "Kapitel",
-    "current": 0
+    "id": 8,
+    "name": "Kochen",
+    "goal": 4,
+    "unit": "Gerichte",
+    "weight": 60,
+    "current": 1
   }
 ]

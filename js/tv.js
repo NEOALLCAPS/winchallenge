@@ -7,9 +7,20 @@ const progressPercentage = document.getElementById("progress-percentage")
 const progressFill = document.querySelector(".progress-bar > div")
 const timeSpanDisplay = document.getElementById("time-span")
 
+let totalWeightedGoal = 0;
+let totalWeightedCurrent = 0;
 
 
-function formatDuration(milliseconds) {
+
+function updateProgressBar() {
+    let percentage = Math.floor(totalWeightedCurrent / totalWeightedGoal * 100);
+
+    progressFill.style.width = percentage + "%";
+    progressPercentage.textContent = percentage + "%";
+}
+
+
+function formatTimer(milliseconds) {
   let totalSeconds = Math.floor(milliseconds / 1000);
   let hours = Math.floor(totalSeconds / 3600);
   let minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -18,12 +29,6 @@ function formatDuration(milliseconds) {
   return [hours, minutes, seconds]
     .map(value => value.toString().padStart(2, "0"))
     .join(":");
-}
-
-
-function formatPercentage(elapsed) {
-    let percentage = (elapsed / totalDuration) * 100
-    return Math.floor(Math.min(100, Math.max(0, percentage)))
 }
 
 
@@ -38,10 +43,9 @@ const timerInterval = setInterval(() => {
     }
 
 
-    timerDisplay.textContent = formatDuration(remaining);
+    timerDisplay.textContent = formatTimer(remaining);
 
-    progressPercentage.textContent = formatPercentage(elapsed) + "%";
-    progressFill.style.width = formatPercentage(elapsed) + "%";
+    updateProgressBar();
 
 }, 1000);
 
@@ -88,11 +92,16 @@ async function initializeTaskCards() {
                 .style.width = `${percentage}%`;
 
             taskGrid.append(card);
+
+            totalWeightedGoal += goal * task.weight;
+            totalWeightedCurrent += current * task.weight;
         });
     } catch (error) {
         console.error("Could not load task cards:", error);
     }
 }
+
+
 
 initializeTaskCards();
 
