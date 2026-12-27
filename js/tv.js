@@ -15,12 +15,29 @@ let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
 
 function updateDashboardScale() {
+    const bodyWidth = document.body.clientWidth;
+    const bodyHeight = document.body.clientHeight;
+    const viewport = window.visualViewport;
+    const viewportWidth = viewport && viewport.width > 0
+        ? viewport.width
+        : bodyWidth;
+    const viewportHeight = viewport && viewport.height > 0
+        ? viewport.height
+        : bodyHeight;
     const scale = Math.min(
-        window.innerWidth / 1920,
-        window.innerHeight / 1080
+        viewportWidth / 1920,
+        viewportHeight / 1080
     );
 
     dashboard.style.setProperty("--dashboard-scale", scale);
+    dashboard.style.setProperty(
+        "--dashboard-offset-x",
+        `${viewport ? viewport.offsetLeft + viewportWidth / 2 - bodyWidth / 2 : 0}px`
+    );
+    dashboard.style.setProperty(
+        "--dashboard-offset-y",
+        `${viewport ? viewport.offsetTop + viewportHeight / 2 - bodyHeight / 2 : 0}px`
+    );
 }
 
 
@@ -174,3 +191,7 @@ timeSpanDisplay.textContent = `${startTime.toLocaleDateString()}, ${startTime.to
 
 updateDashboardScale();
 window.addEventListener("resize", updateDashboardScale);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateDashboardScale);
+    window.visualViewport.addEventListener("scroll", updateDashboardScale);
+}
