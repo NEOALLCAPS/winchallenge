@@ -4,18 +4,20 @@ body {
     overflow: hidden;
 }
 
-.tv-dashboard {
+#tv-dashboard {
     position: fixed;
     top: 50%;
     left: 50%;
     width: 1920px;
+    max-width: 1920px;
     height: 1080px;
     aspect-ratio: 16 / 9;
     margin: -540px 0 0 -960px;
-    padding: 2.5% 4%;
+    padding: 1.5% 2%;
     display: flex;
     flex-direction: column;
     gap: 27px;
+    overflow: hidden;
     transform: scale(var(--dashboard-scale, 1));
     transform-origin: center;
 }
@@ -112,18 +114,54 @@ body {
 }
 
 
-/* TASK GRID */
+/* TASK TICKER */
 
-.task-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 15px;
+.tasks {
+    display: flex;
     flex: 1;
-    min-height: 150px;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+.task-row {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.task-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    margin-left: var(--scroll-offset, 0px);
+    animation: scroll-left var(--scroll-duration, 50s) linear infinite;
+}
+
+.task-group {
+    display: flex;
+    flex: 0 0 auto;
+    height: 100%;
+    gap: 15px;
+    padding-right: 15px;
+}
+
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .task-card {
+    flex: 0 0 430px;
     background: #1b222d;
     border: 1px solid #303a48;
     border-radius: 12px;

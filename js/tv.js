@@ -8,7 +8,8 @@ const progressFill = document.querySelector(".progress-bar > div")
 const timeSpanDisplay = document.getElementById("time-span")
 const progressCurrent = document.getElementById("progress-current")
 const progressGoal = document.getElementById("progress-goal")
-const dashboard = document.querySelector(".tv-dashboard")
+const dashboard = document.getElementById("tv-dashboard")
+const taskRowScrollSpeed = 20;
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
@@ -16,8 +17,7 @@ let totalWeightedCurrent = 0;
 function updateDashboardScale() {
     const scale = Math.min(
         window.innerWidth / 1920,
-        window.innerHeight / 1080,
-        1
+        window.innerHeight / 1080
     );
 
     dashboard.style.setProperty("--dashboard-scale", scale);
@@ -66,7 +66,7 @@ const timerInterval = setInterval(() => {
 
 
 async function initializeTaskCards() {
-    const taskGrid = document.querySelector(".task-grid");
+    const taskRows = document.querySelectorAll(".task-row");
     const template = document.querySelector("#task-card-template");
 
     try {
@@ -77,7 +77,7 @@ async function initializeTaskCards() {
 
         const tasks = await response.json();
 
-        tasks.forEach(task => {
+        const taskCards = tasks.map(task => {
             const card = template.content.firstElementChild.cloneNode(true);
             const current = Number(task.current) || 0;
             const goal = Number(task.goal) || 0;
@@ -106,10 +106,60 @@ async function initializeTaskCards() {
             card.querySelector(".task-card__progress-bar > div")
                 .style.width = `${percentage}%`;
 
-            taskGrid.append(card);
-
             totalWeightedGoal += goal * task.weight;
             totalWeightedCurrent += current * task.weight;
+
+            return card;
+        });
+
+        const splitIndex = Math.ceil(taskCards.length / 2);
+        const cardsByRow = [
+            taskCards.slice(0, splitIndex),
+            taskCards.slice(splitIndex)
+        ];
+
+        taskRows.forEach((row, index) => {
+            const rowCards = cardsByRow[index];
+            const track = row.querySelector(".task-track");
+
+            if (rowCards.length === 0) {
+                row.hidden = true;
+                return;
+            }
+
+            const group = document.createElement("div");
+            group.className = "task-group";
+            rowCards.forEach(card => group.append(card));
+            track.append(group);
+
+            if (index === 1) {
+                track.style.setProperty(
+                    "--scroll-offset",
+                    `${group.firstElementChild.offsetWidth / -2}px`
+                );
+            }
+
+            const copiesNeeded = Math.max(
+                1,
+                Math.ceil(row.clientWidth / group.scrollWidth)
+            );
+
+            for (let copy = 1; copy < copiesNeeded; copy++) {
+                rowCards.forEach(card => {
+                    const duplicateCard = card.cloneNode(true);
+                    duplicateCard.setAttribute("aria-hidden", "true");
+                    group.append(duplicateCard);
+                });
+            }
+
+            const duplicateGroup = group.cloneNode(true);
+            duplicateGroup.setAttribute("aria-hidden", "true");
+            track.append(duplicateGroup);
+
+            track.style.setProperty(
+                "--scroll-duration",
+                `${group.scrollWidth / taskRowScrollSpeed}s`
+            );
         });
     } catch (error) {
         console.error("Could not load task cards:", error);
