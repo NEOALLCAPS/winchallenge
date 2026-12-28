@@ -4,7 +4,7 @@ const endTime = new Date("2026-12-31T23:59")
 const dateTimeOptions = {dateStyle: "medium", timeStyle: "short"}
 const totalDuration = endTime - startTime;
 
-const taskRowScrollSpeed = 20;
+const taskRowScrollSpeed = 30;
 
 const timerDisplay = document.getElementById("timer")
 const progressPercentage = document.getElementById("progress-percentage")
@@ -162,9 +162,17 @@ async function initializeTaskCards() {
                 );
             }
 
+            const groupStyles = getComputedStyle(group);
+            const cardWidth = group.firstElementChild.offsetWidth;
+            const cardGap = parseFloat(groupStyles.columnGap);
+            const groupPadding = parseFloat(groupStyles.paddingRight);
+            const initialGroupWidth =
+                rowCards.length * cardWidth +
+                (rowCards.length - 1) * cardGap +
+                groupPadding;
             const copiesNeeded = Math.max(
                 1,
-                Math.ceil(row.clientWidth / group.scrollWidth)
+                Math.ceil(row.clientWidth / initialGroupWidth)
             );
 
             for (let copy = 1; copy < copiesNeeded; copy++) {
@@ -175,17 +183,21 @@ async function initializeTaskCards() {
                 });
             }
 
+            const groupWidth = copiesNeeded * initialGroupWidth;
+            group.style.width = `${groupWidth}px`;
+
             const duplicateGroup = group.cloneNode(true);
             duplicateGroup.setAttribute("aria-hidden", "true");
             track.append(duplicateGroup);
 
+            track.style.width = `${groupWidth * 2}px`;
             track.style.setProperty(
                 "--scroll-distance",
-                `${-group.scrollWidth}px`
+                `${-groupWidth}px`
             );
             track.style.setProperty(
                 "--scroll-duration",
-                `${group.scrollWidth / taskRowScrollSpeed}s`
+                `${groupWidth / taskRowScrollSpeed}s`
             );
 
             updateProgressBar();
