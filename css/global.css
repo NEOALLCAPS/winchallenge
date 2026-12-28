@@ -8,6 +8,7 @@ body {
     background: #10141c;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
 }
 
 .text1 {
@@ -15,4 +16,23 @@ body {
     font-size: 14px;
     letter-spacing: 4px;
     font-weight: bold;
+}
+
+input, select, button {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #303a48;
+    border-radius: 5px;
+    background-color: #1b222d;
+    color: #ffffff;
+}
+
+button:active {
+    background-color: #202b25;
+    border-color: #b7f34a;
+    transform: translateY(1px);
+}
+
+a {
+    color: #6efff8;
 }

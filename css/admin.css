@@ -2,5 +2,10 @@ form {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 500px;
+    width: 100%;
+    max-width: 400px;
+}
+
+header {
+    margin-bottom: 50px;
 }

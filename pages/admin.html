@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Win Challenge Admin Panel</title>
 
+    <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
@@ -19,27 +20,26 @@
     </header>
 
     <main>
-    <h2>Tasks bearbeiten</h2>
 
     <form id="task-form">
-        <label for="task-select">Task</label>
+        <label for="task-select" class="text1">Task</label>
         <select id="task-select" required>
             <option value="">Tasks werden geladen...</option>
         </select>
 
-        <label for="task-name">Name</label>
+        <label for="task-name" class="text1">Name</label>
         <input id="task-name" type="text" required>
 
-        <label for="task-goal">Ziel</label>
+        <label for="task-goal" class="text1">Ziel</label>
         <input id="task-goal" type="number" min="0" step="any" required>
 
-        <label for="task-unit">Einheit (optional)</label>
+        <label for="task-unit" class="text1">Einheit</label>
         <input id="task-unit" type="text">
 
-        <label for="task-weight">Gewichtung</label>
+        <label for="task-weight" class="text1">Gewichtung</label>
         <input id="task-weight" type="number" min="0" step="any" required>
 
-        <label for="task-value">Aktueller Wert</label>
+        <label for="task-value" class="text1">Aktueller Wert</label>
         <input id="task-value" type="number" min="0" step="any" required>
 
         <button id="save-task" type="submit">speichern</button>
