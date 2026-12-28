@@ -17,7 +17,7 @@
   },
   {
     "id": 3,
-    "name": "Laufen",
+    "name": "100km Laufen",
     "goal": 100,
     "unit": "km",
     "weight": 5,
@@ -33,7 +33,7 @@
   },
   {
     "id": 5,
-    "name": "Liegestütz",
+    "name": "1000 Liegestütz",
     "goal": 1000,
     "unit": "Wiederholungen",
     "weight": 1,
@@ -57,7 +57,7 @@
   },
   {
     "id": 8,
-    "name": "Kochen",
+    "name": "Jeden Abend kochen",
     "goal": 4,
     "unit": "Gerichte",
     "weight": 60,

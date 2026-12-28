@@ -18,7 +18,7 @@ body {
     height: 1080px;
     aspect-ratio: 16 / 9;
     margin: 0;
-    padding: 1.5% 2%;
+    padding: 25px 35px;
     display: flex;
     flex-direction: column;
     gap: 27px;
@@ -64,18 +64,10 @@ body {
     padding: 11px 0;
 }
 
-.section-label {
-    color: #87909e;
-    font-size: 14px;
-    letter-spacing: 4px;
-    font-weight: bold;
-}
-
 #timer {
     font-size: 160px;
     font-weight: 900;
     letter-spacing: 5px;
-    margin-top: 5px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -161,7 +153,7 @@ body {
     }
 
     to {
-        transform: translateX(-50%);
+        transform: translateX(var(--scroll-distance, -50%));
     }
 }
 

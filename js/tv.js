@@ -1,18 +1,23 @@
-const startTime = new Date("2026-12-24T00:00:00")
-const endTime = new Date("2026-12-31T23:59:59")
+const startTime = new Date("2026-12-24T00:00")
+const endTime = new Date("2026-12-31T23:59")
+
+const dateTimeOptions = {dateStyle: "medium", timeStyle: "short"}
 const totalDuration = endTime - startTime;
+
+const taskRowScrollSpeed = 20;
 
 const timerDisplay = document.getElementById("timer")
 const progressPercentage = document.getElementById("progress-percentage")
 const progressFill = document.querySelector(".progress-bar > div")
 const timeSpanDisplay = document.getElementById("time-span")
-const progressCurrent = document.getElementById("progress-current")
-const progressGoal = document.getElementById("progress-goal")
+const progressCurrent = document.getElementById("progress-current") //DEBUG
+const progressGoal = document.getElementById("progress-goal") //DEBUG
 const dashboard = document.getElementById("tv-dashboard")
-const taskRowScrollSpeed = 20;
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
+
+
 
 function updateDashboardScale() {
     const bodyWidth = document.body.clientWidth;
@@ -47,10 +52,21 @@ function updateProgressBar() {
     progressFill.style.width = percentage + "%";
     progressPercentage.textContent = percentage + "%";
 
-    progressCurrent.textContent = totalWeightedCurrent;
-    progressGoal.textContent = totalWeightedGoal;
+    progressCurrent.textContent = totalWeightedCurrent; //DEBUG
+    progressGoal.textContent = totalWeightedGoal; //DEBUG
 }
 
+function updateTimer() {
+    //let elapsed = Date.now() - startTime;
+    let remainingTime = endTime - Date.now();
+
+    if (remainingTime <= 0) {
+        remainingTime = 0;
+        clearInterval(timerInterval);
+    }
+
+    timerDisplay.textContent = formatTimer(remainingTime);
+}
 
 function formatTimer(milliseconds) {
   let totalSeconds = Math.floor(milliseconds / 1000);
@@ -65,18 +81,8 @@ function formatTimer(milliseconds) {
 
 
 const timerInterval = setInterval(() => {
-    let elapsed = Date.now() - startTime;
-    let remaining = endTime - Date.now();
 
-
-    if (remaining <= 0) {
-        remaining = 0;
-        clearInterval(timerInterval);
-    }
-
-
-    timerDisplay.textContent = formatTimer(remaining);
-
+    updateTimer();
     updateProgressBar();
 
 }, 1000);
@@ -174,9 +180,15 @@ async function initializeTaskCards() {
             track.append(duplicateGroup);
 
             track.style.setProperty(
+                "--scroll-distance",
+                `${-group.scrollWidth}px`
+            );
+            track.style.setProperty(
                 "--scroll-duration",
                 `${group.scrollWidth / taskRowScrollSpeed}s`
             );
+
+            updateProgressBar();
         });
     } catch (error) {
         console.error("Could not load task cards:", error);
@@ -187,7 +199,8 @@ async function initializeTaskCards() {
 
 initializeTaskCards();
 
-timeSpanDisplay.textContent = `${startTime.toLocaleDateString()}, ${startTime.toLocaleTimeString()} - ${endTime.toLocaleDateString()}, ${endTime.toLocaleTimeString()}`
+updateTimer();
+timeSpanDisplay.textContent = startTime.toLocaleString("de-DE", dateTimeOptions) + " – " + endTime.toLocaleString("de-DE", dateTimeOptions);
 
 updateDashboardScale();
 window.addEventListener("resize", updateDashboardScale);

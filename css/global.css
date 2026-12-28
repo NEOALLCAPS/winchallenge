@@ -9,3 +9,10 @@ body {
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
 }
+
+.text1 {
+    color: #87909e;
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
