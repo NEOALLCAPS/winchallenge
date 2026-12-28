@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win Challenge Admin Panel</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <header>
+        <h1>Admin Panel</h1>
+        <nav>
+            <a href="tv.html">TV-Dashboard</a>
+            <a href="../index.html">User-Dashboard</a>
+            <a href="user.html">User-Panel</a>
+        </nav>
+    </header>
+
+    <main>
+    <h2>Tasks bearbeiten</h2>
+
+    <form id="task-form">
+        <label for="task-select">Task</label>
+        <select id="task-select" required>
+            <option value="">Tasks werden geladen...</option>
+        </select>
+
+        <label for="task-name">Name</label>
+        <input id="task-name" type="text" required>
+
+        <label for="task-goal">Ziel</label>
+        <input id="task-goal" type="number" min="0" step="any" required>
+
+        <label for="task-unit">Einheit (optional)</label>
+        <input id="task-unit" type="text">
+
+        <label for="task-weight">Gewichtung</label>
+        <input id="task-weight" type="number" min="0" step="any" required>
+
+        <label for="task-value">Aktueller Wert</label>
+        <input id="task-value" type="number" min="0" step="any" required>
+
+        <button id="save-task" type="submit">speichern</button>
+        <p id="task-status" role="status"></p>
+    </form>
+</main>
+
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

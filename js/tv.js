@@ -1,3 +1,5 @@
+import { supabase } from "./supabase.js";
+
 const startTime = new Date("2026-12-24T00:00")
 const endTime = new Date("2026-12-31T23:59")
 
@@ -16,6 +18,7 @@ const dashboard = document.getElementById("tv-dashboard")
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
+let taskLoadVersion = 0;
 
 
 
@@ -47,7 +50,9 @@ function updateDashboardScale() {
 
 
 function updateProgressBar() {
-    let percentage = Math.floor(totalWeightedCurrent / totalWeightedGoal * 100);
+    const percentage = totalWeightedGoal > 0
+        ? Math.floor(totalWeightedCurrent / totalWeightedGoal * 100)
+        : 0;
 
     progressFill.style.width = percentage + "%";
     progressPercentage.textContent = percentage + "%";
@@ -91,18 +96,32 @@ const timerInterval = setInterval(() => {
 async function initializeTaskCards() {
     const taskRows = document.querySelectorAll(".task-row");
     const template = document.querySelector("#task-card-template");
+    const loadVersion = ++taskLoadVersion;
 
     try {
-        const response = await fetch("../data/tasks.json", {cache: "no-store"});
-        if (!response.ok) {
-            throw new Error("Could not load tasks:", response.status);
+        const { data: tasks, error } = await supabase
+            .from("tasks")
+            .select("*")
+            .order("id");
+
+        if (error) {
+            throw error;
         }
 
-        const tasks = await response.json();
+        if (loadVersion !== taskLoadVersion) {
+            return;
+        }
+
+        totalWeightedGoal = 0;
+        totalWeightedCurrent = 0;
+        taskRows.forEach(row => {
+            row.hidden = false;
+            row.querySelector(".task-track").replaceChildren();
+        });
 
         const taskCards = tasks.map(task => {
             const card = template.content.firstElementChild.cloneNode(true);
-            const current = Number(task.current) || 0;
+            const current = Number(task.value) || 0;
             const goal = Number(task.goal) || 0;
             const percentage = goal > 0
                 ? Math.min(100, (current / goal) * 100)
@@ -118,7 +137,7 @@ async function initializeTaskCards() {
                 : current > 0
                     ? "LAUFEND"
                     : "NICHT BEGONNEN";
-            card.querySelector(".task-card__unit").textContent = task.unit;
+            card.querySelector(".task-card__unit").textContent = task.unit ?? "";
 
             if (completed) {
                 card.classList.add("task-card--completed");
@@ -178,7 +197,6 @@ async function initializeTaskCards() {
             for (let copy = 1; copy < copiesNeeded; copy++) {
                 rowCards.forEach(card => {
                     const duplicateCard = card.cloneNode(true);
-                    duplicateCard.setAttribute("aria-hidden", "true");
                     group.append(duplicateCard);
                 });
             }
@@ -187,7 +205,6 @@ async function initializeTaskCards() {
             group.style.width = `${groupWidth}px`;
 
             const duplicateGroup = group.cloneNode(true);
-            duplicateGroup.setAttribute("aria-hidden", "true");
             track.append(duplicateGroup);
 
             track.style.width = `${groupWidth * 2}px`;
@@ -203,6 +220,10 @@ async function initializeTaskCards() {
             updateProgressBar();
         });
     } catch (error) {
+        if (loadVersion !== taskLoadVersion) {
+            return;
+        }
+
         console.error("Could not load task cards:", error);
     }
 }
@@ -210,6 +231,27 @@ async function initializeTaskCards() {
 
 
 initializeTaskCards();
+
+let taskRefreshTimeout;
+supabase
+    .channel("tasks-live")
+    .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "tasks" },
+        () => {
+            clearTimeout(taskRefreshTimeout);
+            taskRefreshTimeout = setTimeout(() => {
+                initializeTaskCards();
+            }, 150);
+        }
+    )
+    .subscribe(status => {
+        if (status === "SUBSCRIBED") {
+            initializeTaskCards();
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            console.error("Task live updates failed:", status);
+        }
+    });
 
 updateTimer();
 timeSpanDisplay.textContent = startTime.toLocaleString("de-DE", dateTimeOptions) + " – " + endTime.toLocaleString("de-DE", dateTimeOptions);
