@@ -17,3 +17,12 @@ input, select {
 button {
     margin-top: 16px;
 }
+
+#task-info {
+    margin: 4px 0 8px;
+}
+
+#recent-contributions {
+    margin-top: 16px;
+    padding-left: 20px;
+}

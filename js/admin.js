@@ -6,7 +6,6 @@ const taskName = document.getElementById("task-name");
 const taskGoal = document.getElementById("task-goal");
 const taskUnit = document.getElementById("task-unit");
 const taskWeight = document.getElementById("task-weight");
-const taskValue = document.getElementById("task-value");
 const saveButton = document.getElementById("save-task");
 const taskStatus = document.getElementById("task-status");
 
@@ -24,13 +23,12 @@ function showSelectedTask() {
     taskGoal.value = task.goal;
     taskUnit.value = task.unit ?? "";
     taskWeight.value = task.weight;
-    taskValue.value = task.value;
 }
 
 async function loadTasks() {
     const { data, error } = await supabase
         .from("tasks")
-        .select("id, name, goal, unit, weight, value")
+        .select("id, name, goal, unit, weight")
         .order("id");
 
     if (error) throw error;
@@ -59,7 +57,6 @@ taskSelect.addEventListener("change", () => {
         taskGoal.value = "";
         taskUnit.value = "";
         taskWeight.value = "";
-        taskValue.value = "";
         setStatus("Neue Task eingeben");
         return;
     }
@@ -75,8 +72,7 @@ taskForm.addEventListener("submit", async event => {
         name: taskName.value.trim(),
         goal: Number(taskGoal.value),
         unit: taskUnit.value.trim() || null,
-        weight: Number(taskWeight.value),
-        value: Number(taskValue.value)
+        weight: Number(taskWeight.value)
     };
 
     saveButton.disabled = true;

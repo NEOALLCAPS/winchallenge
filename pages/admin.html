@@ -20,32 +20,29 @@
     </header>
 
     <main>
+        <form id="task-form">
+            <label for="task-select" class="text1">Task</label>
+            <select id="task-select" required>
+                <option value="">Tasks werden geladen...</option>
+            </select>
 
-    <form id="task-form">
-        <label for="task-select" class="text1">Task</label>
-        <select id="task-select" required>
-            <option value="">Tasks werden geladen...</option>
-        </select>
+            <label for="task-name" class="text1">Name</label>
+            <input id="task-name" type="text" required>
 
-        <label for="task-name" class="text1">Name</label>
-        <input id="task-name" type="text" required>
+            <label for="task-goal" class="text1">Ziel</label>
+            <input id="task-goal" type="number" min="0" step="any" required>
 
-        <label for="task-goal" class="text1">Ziel</label>
-        <input id="task-goal" type="number" min="0" step="any" required>
+            <label for="task-unit" class="text1">Einheit</label>
+            <input id="task-unit" type="text">
 
-        <label for="task-unit" class="text1">Einheit</label>
-        <input id="task-unit" type="text">
+            <label for="task-weight" class="text1">Gewichtung</label>
+            <input id="task-weight" type="number" min="0" step="any" required>
 
-        <label for="task-weight" class="text1">Gewichtung</label>
-        <input id="task-weight" type="number" min="0" step="any" required>
+            <button id="save-task" type="submit">speichern</button>
+            <p id="task-status" class="text1"></p>
+        </form>
 
-        <label for="task-value" class="text1">Aktueller Wert</label>
-        <input id="task-value" type="number" min="0" step="any" required>
-
-        <button id="save-task" type="submit">speichern</button>
-        <p id="task-status" class="text1"></p>
-    </form>
-</main>
+    </main>
 
 <script type="module" src="../js/admin.js"></script>
 </body>

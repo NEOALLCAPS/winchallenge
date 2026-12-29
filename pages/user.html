@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win Challenge - Beitrag hinzufügen</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header>
+        <h1>Beitrag hinzufügen</h1>
+        <nav>
+            <a href="tv.html">TV-Dashboard</a>
+            <a href="admin.html">Admin-Panel</a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="contribution-form">
+            <label for="contribution-task" class="text1">Task</label>
+            <select id="contribution-task" required>
+                <option value="">Tasks werden geladen...</option>
+            </select>
+            <p id="task-info" class="text1">...</p>
+
+            <label for="contribution-value" class="text1">Beitrag</label>
+            <input id="contribution-value" type="number" min="1" required>
+
+            <button id="save-contribution" type="submit">Beitrag hinzufügen</button>
+            <p id="contribution-status" class="text1"></p>
+        </form>
+
+        <section>
+            <h2>Letzte Beiträge</h2>
+            <ul id="recent-contributions"></ul>
+        </section>
+    </main>
+
+    <script type="module" src="../js/user.js"></script>
+</body>
+</html>
