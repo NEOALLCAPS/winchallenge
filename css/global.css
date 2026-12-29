@@ -14,6 +14,12 @@ body {
 .text1 {
     color: #87909e;
     font-size: 14px;
+    font-weight: bold;
+}
+
+.text2 {
+    color: #87909e;
+    font-size: 14px;
     letter-spacing: 4px;
     font-weight: bold;
 }
@@ -33,6 +39,11 @@ button:active {
     transform: translateY(1px);
 }
 
+input:focus {
+    border-color: #b7f34a;
+    outline: none;
+}
+
 a {
-    color: #6efff8;
+    color: #b7f34a;
 }

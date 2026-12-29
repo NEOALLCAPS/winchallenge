@@ -36,22 +36,35 @@ async function loadTasks() {
     if (error) throw error;
 
     tasks = data ?? [];
-    taskSelect.replaceChildren(new Option("Task auswählen", ""));
+    taskSelect.replaceChildren(new Option("Task auswählen...", ""));
 
     for (const task of tasks) {
-        taskSelect.add(new Option(`${task.id}: ${task.name}`, task.id));
+        taskSelect.add(new Option(`${String(task.id).padStart(2, "0")}: ${task.name}`, task.id));
     }
 
     if (tasks.length > 0) {
         taskSelect.value = String(tasks[0].id);
         showSelectedTask();
-        setStatus(`${tasks.length} Tasks geladen.`);
+        setStatus(`${tasks.length} Tasks geladen`);
     } else {
-        setStatus("Keine Tasks gefunden.");
+        setStatus("Keine Tasks gefunden");
     }
+
+    taskSelect.add(new Option("+ Task hinzufügen", "__new__"));
 }
 
-taskSelect.addEventListener("change", showSelectedTask);
+taskSelect.addEventListener("change", () => {
+    if (taskSelect.value === "__new__") {
+        taskName.value = "";
+        taskGoal.value = "";
+        taskUnit.value = "";
+        taskWeight.value = "";
+        taskValue.value = "";
+        setStatus("Neue Task eingeben");
+        return;
+    }
+    showSelectedTask();
+});
 
 taskForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -70,17 +83,32 @@ taskForm.addEventListener("submit", async event => {
     setStatus("Speichert...");
 
     try {
-        const { error } = await supabase
-            .from("tasks")
-            .update(changes)
-            .eq("id", taskId);
+         if (taskSelect.value === "__new__") {
+            const { data, error } = await supabase
+                .from("tasks")
+                .insert(changes)
+                .select("id")
+                .single();
 
-        if (error) throw error;
+            if (error) throw error;
 
-        tasks = tasks.map(task =>
-            task.id === taskId ? { ...task, ...changes } : task
-        );
-        setStatus("Änderungen gespeichert.");
+            await loadTasks();
+            taskSelect.value = String(data.id);
+            showSelectedTask();
+            setStatus("Task erstellt.");
+        } else {
+            const { error } = await supabase
+                .from("tasks")
+                .update(changes)
+                .eq("id", taskId);
+
+            if (error) throw error;
+
+            tasks = tasks.map(task =>
+                task.id === taskId ? { ...task, ...changes } : task
+            );
+            setStatus("Änderungen gespeichert");
+        }
     } catch (error) {
         console.error("Could not save task:", error);
         setStatus(`Speichern fehlgeschlagen: ${error.message}`);

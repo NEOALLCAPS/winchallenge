@@ -1,11 +1,19 @@
 form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
     width: 100%;
     max-width: 400px;
 }
 
 header {
     margin-bottom: 50px;
+}
+
+input, select {
+    margin-bottom: 5px;
+}
+
+button {
+    margin-top: 16px;
 }

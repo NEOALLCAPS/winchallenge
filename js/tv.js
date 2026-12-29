@@ -4,7 +4,6 @@ const startTime = new Date("2026-12-24T00:00")
 const endTime = new Date("2026-12-31T23:59")
 
 const dateTimeOptions = {dateStyle: "medium", timeStyle: "short"}
-const totalDuration = endTime - startTime;
 
 const taskRowScrollSpeed = 30;
 
@@ -15,6 +14,7 @@ const timeSpanDisplay = document.getElementById("time-span")
 const progressCurrent = document.getElementById("progress-current") //DEBUG
 const progressGoal = document.getElementById("progress-goal") //DEBUG
 const dashboard = document.getElementById("tv-dashboard")
+const clock = document.getElementById("clock")
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
@@ -73,6 +73,10 @@ function updateTimer() {
     timerDisplay.textContent = formatTimer(remainingTime);
 }
 
+function updateClock() {
+    clock.textContent = new Date().toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+}
+
 function formatTimer(milliseconds) {
   let totalSeconds = Math.floor(milliseconds / 1000);
   let hours = Math.floor(totalSeconds / 3600);
@@ -86,10 +90,9 @@ function formatTimer(milliseconds) {
 
 
 const timerInterval = setInterval(() => {
-
     updateTimer();
     updateProgressBar();
-
+    updateClock();
 }, 1000);
 
 
@@ -253,6 +256,7 @@ supabase
         }
     });
 
+updateClock();
 updateTimer();
 timeSpanDisplay.textContent = startTime.toLocaleString("de-DE", dateTimeOptions) + " – " + endTime.toLocaleString("de-DE", dateTimeOptions);
 
