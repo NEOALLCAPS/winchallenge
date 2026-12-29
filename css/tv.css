@@ -33,14 +33,19 @@ body {
 .tv-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: start;
+    height: 2%;
 }
 
 #clock {
     font-size: 35px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #c4cbd5;
+    color: #d9dde4;
+}
+
+#date {
+    font-variant-numeric: tabular-nums;
 }
 
 .live-indicator {

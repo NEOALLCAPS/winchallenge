@@ -15,6 +15,7 @@ const progressCurrent = document.getElementById("progress-current") //DEBUG
 const progressGoal = document.getElementById("progress-goal") //DEBUG
 const dashboard = document.getElementById("tv-dashboard")
 const clock = document.getElementById("clock")
+const date = document.getElementById("date")
 
 let totalWeightedGoal = 0;
 let totalWeightedCurrent = 0;
@@ -73,8 +74,9 @@ function updateTimer() {
     timerDisplay.textContent = formatTimer(remainingTime);
 }
 
-function updateClock() {
+function updateClockDate() {
     clock.textContent = new Date().toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+    date.textContent = new Date().toLocaleDateString("de-DE", {dateStyle: "long"})
 }
 
 function formatTimer(milliseconds) {
@@ -92,7 +94,7 @@ function formatTimer(milliseconds) {
 const timerInterval = setInterval(() => {
     updateTimer();
     updateProgressBar();
-    updateClock();
+    updateClockDate();
 }, 1000);
 
 
@@ -256,7 +258,7 @@ supabase
         }
     });
 
-updateClock();
+updateClockDate();
 updateTimer();
 timeSpanDisplay.textContent = startTime.toLocaleString("de-DE", dateTimeOptions) + " – " + endTime.toLocaleString("de-DE", dateTimeOptions);
 
